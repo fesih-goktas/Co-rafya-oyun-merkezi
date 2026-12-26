@@ -49,29 +49,192 @@ input[type=text]{padding:11px;border:1px solid #ccd8e2;border-radius:10px;width:
   <p>Hazırlayan: Fesih Göktaş</p>
 </section>
 <!-- GEZEGEN NOTLARI SONU -->
- <!-- DİJİTAL DERGİ -->
-<section id="dijital-dergi" style="display:none;margin:30px 15px;padding:25px;background:#f4f1e8;border-radius:18px;color:#18344d;text-align:center;">
-  <h2>🌍 GEZEGEN NOTLARI</h2>
-  <h3>OCAK 2027 • 1. SAYI</h3>
-  <p><strong>COĞRAFYAYI KEŞFET, DÜNYAYI ANLA!</strong></p>
-  <hr>
-  <h3>📚 BU SAYIDA</h3>
-  <p>1. Dünyanın Gizemli Coğrafyası</p>
-  <p>2. Volkanlar Nasıl Oluşur?</p>
-  <p>3. Dünyanın En İlginç Yerleri</p>
-  <p>4. Haritalarla Keşif</p>
-  <hr>
-  <h3>🌋 VOLKANLARIN GİZEMLİ DÜNYASI</h3>
-  <p>Volkanlar, yerin derinliklerindeki magmanın yeryüzüne ulaşmasıyla oluşan doğal yapılardır. Dünya'nın şekillenmesinde önemli rol oynarlar.</p>
-  <h3>🌎 COĞRAFİ KEŞİF</h3>
-  <p>Dünya üzerinde buzullardan çöllere, yağmur ormanlarından yüksek dağlara kadar birbirinden farklı doğal ortamlar bulunur.</p>
-  <hr>
-  <p>Hazırlayan: <strong>Fesih Göktaş</strong></p>
-  <button onclick="document.getElementById('dijital-dergi').style.display='none';">
-    DERGİYİ KAPAT
-  </button>
+
+<!-- DİJİTAL DERGİ -->
+<section id="dijital-dergi" style="display:none;margin:30px 10px;padding:20px;background:#142c46;border-radius:18px;color:#18344d;text-align:center;">
+
+<style>
+#dijital-dergi .book {
+  max-width:900px;
+  margin:20px auto;
+  display:flex;
+  gap:8px;
+  align-items:stretch;
+}
+#dijital-dergi .page {
+  flex:1;
+  min-width:0;
+  min-height:350px;
+  padding:25px 18px;
+  background:#fffdf4;
+  border-radius:8px;
+  box-shadow:0 5px 15px #0004;
+  text-align:left;
+  position:relative;
+  line-height:1.8;
+}
+#dijital-dergi .page h2 {
+  color:#17647b;
+  text-align:center;
+}
+#dijital-dergi .page h3 {
+  color:#bd652b;
+}
+#dijital-dergi .page-number {
+  position:absolute;
+  bottom:10px;
+  right:18px;
+  color:#777;
+}
+#dijital-dergi .book-controls {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  margin:20px auto;
+  color:white;
+}
+#dijital-dergi .book-controls button {
+  background:#f2c94c;
+  color:#18344d;
+  border:0;
+  border-radius:10px;
+  padding:12px 20px;
+  font-size:18px;
+  cursor:pointer;
+}
+#dijital-dergi .cover {
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:linear-gradient(145deg,#e8f5ef,#d5e9f1);
+}
+@media(max-width:600px) {
+  #dijital-dergi .book {
+    max-width:420px;
+  }
+  #dijital-dergi .page {
+    min-height:380px;
+    padding:20px 16px;
+    font-size:14px;
+  }
+  #dijital-dergi .page:nth-child(2) {
+    display:none;
+  }
+}
+</style>
+
+<h2 style="color:white;">🌍 GEZEGEN NOTLARI</h2>
+<h3 style="color:#f2c94c;">OCAK 2027 • 1. SAYI</h3>
+
+<div class="book" id="magazineBook">
+  <div class="page cover" id="magPage1"></div>
+  <div class="page" id="magPage2"></div>
+</div>
+
+<div class="book-controls">
+  <button id="magPrev">❮</button>
+  <span id="magCount">1 / 6</span>
+  <button id="magNext">❯</button>
+</div>
+
+<p style="color:white;">Sayfaları parmağınla sağa veya sola kaydırabilirsin.</p>
+
+<button onclick="document.getElementById('dijital-dergi').style.display='none';"
+style="padding:12px 22px;border:0;border-radius:10px;background:#f2c94c;color:#18344d;">
+DERGİYİ KAPAT
+</button>
 </section>
 <!-- DİJİTAL DERGİ SONU -->
+
+<script>
+(function(){
+const pages = [
+`<h2>🌍 GEZEGEN NOTLARI</h2>
+<h3 style="text-align:center">COĞRAFYAYI KEŞFET,<br>DÜNYAYI ANLA!</h3>
+<div style="text-align:center;font-size:65px">🌎📖</div>
+<p style="text-align:center">OCAK 2027 • 1. SAYI</p>
+<p style="text-align:center">9 • 10 • 11 • 12. SINIFLAR</p>
+<p style="text-align:center">Hazırlayan: Fesih Göktaş</p>`,
+
+`<h2>📚 BU SAYIDA</h2>
+<h3>İçindekiler</h3>
+<p>1. Dünyanın Gizemli Coğrafyası</p>
+<p>2. Volkanlar Nasıl Oluşur?</p>
+<p>3. Dünyanın En İlginç Yerleri</p>
+<p>4. Haritalarla Keşif</p>
+<p style="text-align:center;font-size:45px">🧭🌍</p>`,
+
+`<h2>🌋 VOLKANLARIN GİZEMLİ DÜNYASI</h2>
+<p>Volkanlar, yerin derinliklerindeki magmanın yeryüzüne ulaşmasıyla oluşan doğal yapılardır.</p>
+<p>Volkanik faaliyetler yeni yer şekillerinin oluşmasına katkı sağlar.</p>
+<p>Volkanlar, Dünya'nın iç yapısını anlamamız açısından önemlidir.</p>
+<div style="text-align:center;font-size:55px">🌋</div>`,
+
+`<h2>🌎 DÜNYANIN GİZEMLİ COĞRAFYASI</h2>
+<p>Dünya üzerinde buzullardan çöllere, yağmur ormanlarından yüksek dağlara kadar birbirinden farklı doğal ortamlar bulunur.</p>
+<p>Bu farklılıklar iklim, yer şekilleri ve doğal süreçlerin etkisiyle ortaya çıkar.</p>
+<div style="text-align:center;font-size:50px">🏔️🌴🏜️</div>`,
+
+`<h2>📍 DÜNYANIN EN İLGİNÇ YERLERİ</h2>
+<h3>Pamukkale – Türkiye</h3>
+<p>Beyaz travertenleriyle tanınır.</p>
+<h3>Sahra Çölü – Afrika</h3>
+<p>Dünyanın en büyük sıcak çölüdür.</p>
+<h3>Amazon – Güney Amerika</h3>
+<p>Geniş yağmur ormanlarıyla bilinir.</p>`,
+
+`<h2>🗺️ HARİTALARLA KEŞİF</h2>
+<p>Haritalar, Dünya'nın tamamını veya bir bölümünü belirli bir ölçekle küçülterek gösterir.</p>
+<p>Haritalar sayesinde ülkeleri, denizleri, dağları ve farklı coğrafi özellikleri tanıyabiliriz.</p>
+<div style="text-align:center;font-size:55px">🗺️🌍</div>
+<hr>
+<p><b>Bir sonraki sayıda görüşmek üzere!</b></p>
+<p>Hazırlayan: Fesih Göktaş</p>`
+];
+
+let current=0;
+const first=document.getElementById("magPage1");
+const second=document.getElementById("magPage2");
+const count=document.getElementById("magCount");
+const book=document.getElementById("magazineBook");
+
+function draw(){
+ first.innerHTML=pages[current]+
+ `<span class="page-number">${current+1}</span>`;
+ second.innerHTML=pages[current+1]||"";
+ second.innerHTML += current+1<pages.length ?
+ `<span class="page-number">${current+2}</span>`:"";
+ count.textContent=(current+1)+"-"+Math.min(current+2,pages.length)+" / "+pages.length;
+ document.getElementById("magPrev").disabled=current===0;
+ document.getElementById("magNext").disabled=current>=pages.length-2;
+}
+
+document.getElementById("magNext").onclick=()=>{
+ if(current<pages.length-2){current+=2;draw();}
+};
+document.getElementById("magPrev").onclick=()=>{
+ if(current>=2){current-=2;draw();}
+};
+
+let startX=0;
+book.addEventListener("touchstart",e=>{
+ startX=e.changedTouches[0].screenX;
+},{passive:true});
+
+book.addEventListener("touchend",e=>{
+ let distance=e.changedTouches[0].screenX-startX;
+ if(Math.abs(distance)>50){
+  if(distance<0 && current<pages.length-2)current+=2;
+  if(distance>0 && current>=2)current-=2;
+  draw();
+ }
+},{passive:true});
+
+draw();
+})();
+</script>
 <header><div class="tag">9 • 10 • 11 • 12. SINIFLAR</div><h1>🌍 COĞRAFYA OYUN MERKEZİ</h1><p>Keşfet • Öğren • Yarış • Kazan!</p></header>
 <div class="wrap">
 <div class="stats"><div class="stat">⭐ Toplam puan: <b id="totalScore">0</b></div><div class="stat">🎯 Oyun: <b id="played">0</b></div><div class="stat">📚 Seçili kademe: <b>10. Sınıf</b></div></div>
