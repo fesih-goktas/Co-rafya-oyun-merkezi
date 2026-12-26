@@ -124,4 +124,22 @@ function renderMatch(){let left=shuffle(terms),right=shuffle(terms.map(t=>t[1]))
 function drawMatch(){let el=document.getElementById("matches");el.innerHTML=terms.map((t,i)=>`<div class="matchrow"><button data-left="${i}" ${matched.includes(i)?"disabled":""}>${t[0]}</button><button data-right="${i}" ${matched.includes(i)?"disabled":""}>${t[1]}</button></div>`).join("");let chosenL=null;el.querySelectorAll("[data-left]").forEach(b=>b.onclick=()=>{chosenL=+b.dataset.left;b.classList.add("chosen")});el.querySelectorAll("[data-right]").forEach(b=>b.onclick=()=>{if(chosenL===null)return;let ri=+b.dataset.right;if(chosenL===ri){matched.push(ri);addPoints(10);document.getElementById("matchfb").innerHTML="<div class='feedback good'>Doğru eşleştirme! +10 puan</div>";if(matched.length===terms.length)document.getElementById("matchfb").innerHTML+="<h3>Tüm kavramları eşleştirdin!</h3>";drawMatch()}else{document.getElementById("matchfb").innerHTML="<div class='feedback bad'>Bu eşleştirme doğru değil. Tekrar dene.</div>";}})}
 function renderPas(){let idx=0,order=shuffle(terms);function draw(){if(idx>=order.length){panel.innerHTML="<h2>🔤 Mini Pasaparola tamamlandı!</h2><button onclick='render()'>Tekrar oyna</button>";return}let t=order[idx];panel.innerHTML=`<h2>🔤 Mini Pasaparola</h2><span class="pill">${idx+1}/${order.length}</span><p><b>İpucu:</b> ${t[1]}</p><input id="pasanswer" type="text" placeholder="Coğrafi kavramı yaz"><button id="pascheck">Cevapla</button><div id="fb"></div>`;document.getElementById("pascheck").onclick=()=>{let val=document.getElementById("pasanswer").value.trim().toLocaleLowerCase("tr");let ok=val===t[0].toLocaleLowerCase("tr");if(ok)addPoints(10);document.getElementById("fb").innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"Doğru! +10 puan":"Doğru cevap: "+t[0]}</div><button id="next">Sonraki harf/kavram</button>`;document.getElementById("next").onclick=()=>{idx++;draw()}}}draw()}
 render();
-</script></body></html>
+</script>
+
+<!-- GEZEGEN NOTLARI -->
+<section id="gezegen-notlari" style="margin:40px 15px;padding:25px;background:linear-gradient(135deg,#142c46,#236b83);border-radius:18px;color:white;text-align:center;">
+  <div style="font-size:48px;">🌍📖</div>
+  <h2>GEZEGEN NOTLARI</h2>
+  <p>Coğrafyayı oku, keşfet ve dünyayı yeniden tanı!</p>
+  <div style="background:white;color:#18344d;border-radius:12px;padding:18px;margin-top:18px;">
+    <h3>📚 Dijital Coğrafya Dergisi</h3>
+    <p>Yeni sayılar, ilginç bilgiler, haritalar ve coğrafi keşifler.</p>
+    <p><strong>İlk Sayı: Ocak 2027</strong></p>
+    <button onclick="alert('Gezegen Notları dergimiz hazırlanıyor!')">
+      DERGİYE GÖZ AT
+    </button>
+  </div>
+  <p>Hazırlayan: Fesih Göktaş</p>
+</section>
+<!-- GEZEGEN NOTLARI SONU -->
+</body></html>
