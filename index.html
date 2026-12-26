@@ -505,6 +505,35 @@ renderWheel();
 };
 }
 
+let wheelSoundOn = true;
+let wheelAudio = null;
+
+function playWheelSound(freq=700,duration=0.035,volume=0.045){
+if(!wheelSoundOn)return;
+try{
+if(!wheelAudio)wheelAudio=new (window.AudioContext||window.webkitAudioContext)();
+if(wheelAudio.state==="suspended")wheelAudio.resume();
+let osc=wheelAudio.createOscillator();
+let gain=wheelAudio.createGain();
+osc.type="square";
+osc.frequency.value=freq;
+gain.gain.setValueAtTime(volume,wheelAudio.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001,wheelAudio.currentTime+duration);
+osc.connect(gain);
+gain.connect(wheelAudio.destination);
+osc.start();
+osc.stop(wheelAudio.currentTime+duration);
+}catch(e){}
+}
+
+function wheelTick(speed=1){
+playWheelSound(500+speed*250,0.025,0.035);
+}
+
+function wheelFinishSound(){
+playWheelSound(950,0.12,0.06);
+}
+
 function drawWheel(){
 const canvas=document.getElementById("wheelCanvas");
 const ctx=canvas.getContext("2d");
@@ -553,6 +582,10 @@ const btn=document.getElementById("spin");
 btn.disabled=true;
 
 let avail=wheelQuestions.map((q,i)=>i).filter(i=>!wheelUsed.includes(i));
+if(!wheelAudio){
+wheelAudio=new (window.AudioContext||window.webkitAudioContext)();
+}
+if(wheelAudio.state==="suspended")wheelAudio.resume();
 let i=avail[Math.floor(Math.random()*avail.length)];
 wheelUsed.push(i);
 
@@ -563,7 +596,15 @@ let finalRotation=360*6+target;
 
 canvas.style.transition="transform 4s cubic-bezier(0.12,0.75,0.15,1)";
 canvas.style.transform="rotate("+finalRotation+"deg)";
-
+let tickCount=0;
+let tickTimer=setInterval(()=>{
+tickCount++;
+wheelTick(Math.max(0.2,1-tickCount/30));
+if(tickCount>=30){
+clearInterval(tickTimer);
+wheelFinishSound();
+}
+},130);
 setTimeout(()=>{
 btn.disabled=false;
 askQuestion(wheelQuestions[i],document.getElementById("questionArea"),"wheel");
