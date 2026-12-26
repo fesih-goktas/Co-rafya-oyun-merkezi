@@ -42,13 +42,36 @@ input[type=text]{padding:11px;border:1px solid #ccd8e2;border-radius:10px;width:
     <h3>📚 Dijital Coğrafya Dergisi</h3>
     <p>Yeni sayılar, ilginç bilgiler, haritalar ve coğrafi keşifler.</p>
     <p><strong>İlk Sayı: Ocak 2027</strong></p>
-    <button onclick="alert('Gezegen Notları dergimiz hazırlanıyor!')">
-      DERGİYE GÖZ AT
+    <button onclick="document.getElementById('dijital-dergi').style.display='block'; document.getElementById('dijital-dergi').scrollIntoView({behavior:'smooth'});">
+  📖 DERGİYİ AÇ
     </button>
   </div>
   <p>Hazırlayan: Fesih Göktaş</p>
 </section>
 <!-- GEZEGEN NOTLARI SONU -->
+ <!-- DİJİTAL DERGİ -->
+<section id="dijital-dergi" style="display:none;margin:30px 15px;padding:25px;background:#f4f1e8;border-radius:18px;color:#18344d;text-align:center;">
+  <h2>🌍 GEZEGEN NOTLARI</h2>
+  <h3>OCAK 2027 • 1. SAYI</h3>
+  <p><strong>COĞRAFYAYI KEŞFET, DÜNYAYI ANLA!</strong></p>
+  <hr>
+  <h3>📚 BU SAYIDA</h3>
+  <p>1. Dünyanın Gizemli Coğrafyası</p>
+  <p>2. Volkanlar Nasıl Oluşur?</p>
+  <p>3. Dünyanın En İlginç Yerleri</p>
+  <p>4. Haritalarla Keşif</p>
+  <hr>
+  <h3>🌋 VOLKANLARIN GİZEMLİ DÜNYASI</h3>
+  <p>Volkanlar, yerin derinliklerindeki magmanın yeryüzüne ulaşmasıyla oluşan doğal yapılardır. Dünya'nın şekillenmesinde önemli rol oynarlar.</p>
+  <h3>🌎 COĞRAFİ KEŞİF</h3>
+  <p>Dünya üzerinde buzullardan çöllere, yağmur ormanlarından yüksek dağlara kadar birbirinden farklı doğal ortamlar bulunur.</p>
+  <hr>
+  <p>Hazırlayan: <strong>Fesih Göktaş</strong></p>
+  <button onclick="document.getElementById('dijital-dergi').style.display='none';">
+    DERGİYİ KAPAT
+  </button>
+</section>
+<!-- DİJİTAL DERGİ SONU -->
 <header><div class="tag">9 • 10 • 11 • 12. SINIFLAR</div><h1>🌍 COĞRAFYA OYUN MERKEZİ</h1><p>Keşfet • Öğren • Yarış • Kazan!</p></header>
 <div class="wrap">
 <div class="stats"><div class="stat">⭐ Toplam puan: <b id="totalScore">0</b></div><div class="stat">🎯 Oyun: <b id="played">0</b></div><div class="stat">📚 Seçili kademe: <b>10. Sınıf</b></div></div>
