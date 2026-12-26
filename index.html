@@ -609,7 +609,9 @@ wheelUsed.push(i);
 let canvas=document.getElementById("wheelCanvas");
 let arc=360/30;
 let target=(360-(i*arc+arc/2)-270+360)%360;
-let finalRotation=360*6+target;
+let currentRotation=Number(canvas.dataset.rotation||0);
+let finalRotation=currentRotation+360*6+target;
+canvas.dataset.rotation=finalRotation;
 
 canvas.style.transition="transform 4s cubic-bezier(0.12,0.75,0.15,1)";
 canvas.style.transform="rotate("+finalRotation+"deg)";
@@ -628,6 +630,7 @@ askQuestion(wheelQuestions[i],document.getElementById("questionArea"),"wheel");
 },4100);
 }
 function askQuestion(q,el,kind){
+ delete el.dataset.done;
 el.innerHTML=`
 <div class="feedback">
 <span class="pill">Soru ${wheelUsed.length}/30</span>
