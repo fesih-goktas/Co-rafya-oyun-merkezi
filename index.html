@@ -551,41 +551,84 @@ setTimeout(()=>playWheelSound(220,0.22,0.06),180);
 }
 
 
+
 function drawWheel(){
 const canvas=document.getElementById("wheelCanvas");
 const ctx=canvas.getContext("2d");
-const colors=["#e74c3c","#3498db","#f1c40f","#2ecc71","#9b59b6","#e67e22"];
+
+const colors=[
+"#ef476f","#118ab2","#ffd166","#06d6a0",
+"#9b5de5","#f15bb5","#00bbf9","#fb8500",
+"#4361ee","#2ec4b6"
+];
+
 const count=30;
 const arc=Math.PI*2/count;
+
+// Çarkı temizle
+ctx.clearRect(0,0,400,400);
+
+// Dış altın çerçeve
+ctx.beginPath();
+ctx.arc(200,200,198,0,Math.PI*2);
+ctx.fillStyle="#d4af37";
+ctx.fill();
+
+// Çark dilimleri
 for(let i=0;i<count;i++){
-let start=i*arc;
+let start=i*arc-Math.PI/2;
+
 ctx.beginPath();
 ctx.moveTo(200,200);
 ctx.arc(200,200,190,start,start+arc);
 ctx.closePath();
+
 ctx.fillStyle=colors[i%colors.length];
 ctx.fill();
-ctx.strokeStyle="#fff";
-ctx.lineWidth=3;
+
+ctx.strokeStyle="#ffffff";
+ctx.lineWidth=2.5;
 ctx.stroke();
+
+// Dilim numaraları
 ctx.save();
 ctx.translate(200,200);
 ctx.rotate(start+arc/2);
-ctx.fillStyle="#fff";
-ctx.font="bold 17px Arial";
+
+ctx.fillStyle="#ffffff";
+ctx.font="bold 16px Arial";
 ctx.textAlign="right";
+ctx.shadowColor="rgba(0,0,0,0.35)";
+ctx.shadowBlur=3;
 ctx.fillText(i+1,175,6);
+
 ctx.restore();
 }
+
+// İç altın halka
 ctx.beginPath();
-ctx.arc(200,200,38,0,Math.PI*2);
+ctx.arc(200,200,48,0,Math.PI*2);
+ctx.fillStyle="#d4af37";
+ctx.fill();
+
+ctx.beginPath();
+ctx.arc(200,200,41,0,Math.PI*2);
 ctx.fillStyle="#172b48";
 ctx.fill();
-ctx.fillStyle="#fff";
-ctx.font="bold 22px Arial";
+
+// Dünya simgesi
+ctx.fillStyle="#ffffff";
+ctx.font="bold 27px Arial";
 ctx.textAlign="center";
-ctx.fillText("🌍",200,208);
+ctx.fillText("🌍",200,210);
+
+// Merkez parlaklık noktası
+ctx.beginPath();
+ctx.arc(200,200,5,0,Math.PI*2);
+ctx.fillStyle="#ffd166";
+ctx.fill();
 }
+
 
 
 function spin(){
