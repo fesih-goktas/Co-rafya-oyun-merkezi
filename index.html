@@ -748,9 +748,17 @@ let chosenL=null;
 
 el.querySelectorAll(".matchleft").forEach(b=>{
 b.onclick=()=>{
-el.querySelectorAll(".matchleft").forEach(x=>x.classList.remove("chosen"));
+el.querySelectorAll(".matchleft").forEach(x=>{
+x.style.background="";
+x.style.color="";
+x.style.border="";
+x.style.transform="";
+});
 chosenL=+b.dataset.id;
-b.classList.add("chosen");
+b.style.background="#f1c40f";
+b.style.color="#222";
+b.style.border="3px solid #fff";
+b.style.transform="scale(1.03)";
 };
 });
 
