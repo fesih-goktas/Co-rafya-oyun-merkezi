@@ -707,8 +707,80 @@ function renderQuizQ(){if(quizIndex>=quizOrder.length){panel.innerHTML=`<h2>🏆
 function renderMap(){let idx=0,order=shuffle(mapqs);function draw(){if(idx>=order.length){panel.innerHTML=`<h2>🗺️ Harita Avı tamamlandı!</h2><p>Etkinliği bitirdin. Puanlarını ana bölümde görebilirsin.</p><button onclick="render()">Yeniden başlat</button>`;return}let q=order[idx];panel.innerHTML=`<h2>🗺️ Harita Avı</h2><span class="pill">${idx+1}/${order.length}</span><h3>${q[0]}</h3><div class="answer-list">${q[1].map((v,i)=>`<button class="answer" data-i="${i}">${v}</button>`).join("")}</div><div id="fb"></div>`;panel.querySelectorAll(".answer").forEach(b=>b.onclick=()=>{if(panel.dataset.done==="1")return;panel.dataset.done="1";let ok=+b.dataset.i===q[2];if(ok)addPoints(10);b.classList.add(ok?"correct":"wrong");if(!ok)panel.querySelectorAll(".answer")[q[2]].classList.add("correct");document.getElementById("fb").innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"Doğru! +10 puan":"Doğru cevap: "+q[1][q[2]]}</div><button id="next">Devam</button>`;document.getElementById("next").onclick=()=>{idx++;panel.dataset.done="";draw()}})}draw()}
 function renderTF(){let idx=0,order=shuffle(truefalse);function draw(){if(idx>=order.length){panel.innerHTML="<h2>✅ Doğru / Yanlış tamamlandı!</h2><button onclick='render()'>Tekrar oyna</button>";return}let q=order[idx];panel.innerHTML=`<h2>✅ Doğru mu, Yanlış mı?</h2><span class="pill">${idx+1}/${order.length}</span><h3>${q[0]}</h3><div class="row"><button class="yellow" data-v="true">Doğru</button><button style="background:#ff7868" data-v="false">Yanlış</button></div><div id="fb"></div>`;panel.querySelectorAll("button[data-v]").forEach(b=>b.onclick=()=>{let ok=(b.dataset.v==="true")===q[1];if(ok)addPoints(10);panel.querySelector("#fb").innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"Doğru! +10 puan":"Yanlış."} ${q[2]}</div><button id="next">Sonraki</button>`;panel.querySelector("#next").onclick=()=>{idx++;draw()}})}draw()}
 function renderDetective(){let idx=0,order=shuffle(clues);function draw(){if(idx>=order.length){panel.innerHTML="<h2>🔎 Dedektiflik tamamlandı!</h2><button onclick='render()'>Tekrar oyna</button>";return}let q=order[idx];panel.innerHTML=`<h2>🔎 Coğrafi Dedektif</h2><span class="pill">${idx+1}/${order.length}</span><h3>${q[0]}</h3><input id="guess" type="text" placeholder="Tahminini yaz"><button id="check">Kontrol et</button><div id="fb"></div>`;document.getElementById("check").onclick=()=>{let val=document.getElementById("guess").value.trim().toLocaleLowerCase("tr");let ans=q[1].toLocaleLowerCase("tr");let ok=val===ans;if(ok)addPoints(10);document.getElementById("fb").innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"Bildin! +10 puan":"Doğru cevap: "+q[1]}</div><button id="next">Sonraki ipucu</button>`;document.getElementById("next").onclick=()=>{idx++;draw()}}}draw()}
-function renderMatch(){let left=shuffle(terms),right=shuffle(terms.map(t=>t[1]));matched=[];matchPick=null;panel.innerHTML=`<h2>🧠 Kavram Eşleştirme</h2><p class="muted">Soldan bir kavram, sağdan doğru açıklamayı seç.</p><div id="matches"></div><div id="matchfb"></div>`;drawMatch()}
-function drawMatch(){let el=document.getElementById("matches");el.innerHTML=terms.map((t,i)=>`<div class="matchrow"><button data-left="${i}" ${matched.includes(i)?"disabled":""}>${t[0]}</button><button data-right="${i}" ${matched.includes(i)?"disabled":""}>${t[1]}</button></div>`).join("");let chosenL=null;el.querySelectorAll("[data-left]").forEach(b=>b.onclick=()=>{chosenL=+b.dataset.left;b.classList.add("chosen")});el.querySelectorAll("[data-right]").forEach(b=>b.onclick=()=>{if(chosenL===null)return;let ri=+b.dataset.right;if(chosenL===ri){matched.push(ri);addPoints(10);document.getElementById("matchfb").innerHTML="<div class='feedback good'>Doğru eşleştirme! +10 puan</div>";if(matched.length===terms.length)document.getElementById("matchfb").innerHTML+="<h3>Tüm kavramları eşleştirdin!</h3>";drawMatch()}else{document.getElementById("matchfb").innerHTML="<div class='feedback bad'>Bu eşleştirme doğru değil. Tekrar dene.</div>";}})}
+
+function renderMatch(){
+let left=shuffle(terms.map((t,i)=>({id:i,text:t[0]})));
+let right=shuffle(terms.map((t,i)=>({id:i,text:t[1]})));
+matched=[];
+matchPick=null;
+
+panel.innerHTML=`
+<h2>🧠 Kavram Eşleştirme</h2>
+<p class="muted">Soldan bir kavram, sağdan doğru açıklamayı seç.</p>
+<div id="matches" style="display:grid;grid-template-columns:1fr 1.5fr;gap:10px"></div>
+<div id="matchfb"></div>
+`;
+
+drawMatch();
+}
+
+function drawMatch(){
+let el=document.getElementById("matches");
+let left=shuffle(terms.map((t,i)=>({id:i,text:t[0]})).filter(t=>!matched.includes(t.id)));
+let right=shuffle(terms.map((t,i)=>({id:i,text:t[1]})).filter(t=>!matched.includes(t.id)));
+
+el.innerHTML=`
+<div>
+${left.map(t=>`
+<button class="matchleft" data-id="${t.id}" style="width:100%;margin:5px 0;min-height:48px">
+${t.text}
+</button>`).join("")}
+</div>
+<div>
+${right.map(t=>`
+<button class="matchright" data-id="${t.id}" style="width:100%;margin:5px 0;min-height:48px">
+${t.text}
+</button>`).join("")}
+</div>
+`;
+
+let chosenL=null;
+
+el.querySelectorAll(".matchleft").forEach(b=>{
+b.onclick=()=>{
+el.querySelectorAll(".matchleft").forEach(x=>x.classList.remove("chosen"));
+chosenL=+b.dataset.id;
+b.classList.add("chosen");
+};
+});
+
+el.querySelectorAll(".matchright").forEach(b=>{
+b.onclick=()=>{
+if(chosenL===null)return;
+
+let ri=+b.dataset.id;
+
+if(chosenL===ri){
+matched.push(ri);
+addPoints(10);
+document.getElementById("matchfb").innerHTML=
+"<div class='feedback good'>Doğru eşleştirme! +10 puan</div>";
+
+if(matched.length===terms.length){
+document.getElementById("matches").innerHTML=
+"<h3>Tüm kavramları eşleştirdin! 🎉</h3>";
+return;
+}
+
+drawMatch();
+}else{
+document.getElementById("matchfb").innerHTML=
+"<div class='feedback bad'>Yanlış eşleştirme. Tekrar dene!</div>";
+}
+chosenL=null;
+};
+});
+}
 function renderPas(){let idx=0,order=shuffle(terms);function draw(){if(idx>=order.length){panel.innerHTML="<h2>🔤 Mini Pasaparola tamamlandı!</h2><button onclick='render()'>Tekrar oyna</button>";return}let t=order[idx];panel.innerHTML=`<h2>🔤 Mini Pasaparola</h2><span class="pill">${idx+1}/${order.length}</span><p><b>İpucu:</b> ${t[1]}</p><input id="pasanswer" type="text" placeholder="Coğrafi kavramı yaz"><button id="pascheck">Cevapla</button><div id="fb"></div>`;document.getElementById("pascheck").onclick=()=>{let val=document.getElementById("pasanswer").value.trim().toLocaleLowerCase("tr");let ok=val===t[0].toLocaleLowerCase("tr");if(ok)addPoints(10);document.getElementById("fb").innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"Doğru! +10 puan":"Doğru cevap: "+t[0]}</div><button id="next">Sonraki harf/kavram</button>`;document.getElementById("next").onclick=()=>{idx++;draw()}}}draw()}
 render();
 </script></body></html>
